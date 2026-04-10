@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
+/* Design Tokens - Modern Cyber-Corporate */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-midnight: #0a0118;
+  --bg-violet: #1a0b2e;
+  --bg-gradient: linear-gradient(135deg, var(--bg-midnight) 0%, var(--bg-violet) 100%);
+
+  /* Foregrounds */
+  --foreground: #ffffff;
+  --foreground-muted: rgba(255, 255, 255, 0.6);
+
+  /* Accents */
+  --cyan: #06b6d4;
+  /* Electric Cyan */
+  --gold: #fbbf24;
+  /* Metallic Gold */
+  --magenta: #d946ef;
+  /* Vibrant Magenta */
+  --purple-glow: #7c3aed;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(26, 11, 46, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-purple: rgba(124, 58, 237, 0.2);
+
+  /* Layout */
+  --radius-soft: 1.5rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg-midnight);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cyan: var(--cyan);
+  --color-gold: var(--gold);
+  --color-magenta: var(--magenta);
+
+  --font-heading: var(--font-heading);
+  --font-technical: var(--font-technical);
+  --font-arabic: var(--font-arabic);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility font-arabic {
+  font-family: var(--font-arabic), sans-serif;
+}
+
+/* Base Styles */
+body {
+  background: var(--bg-gradient);
+  color: var(--foreground);
+  font-family: var(--font-technical), sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Custom Background Overlays */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Binary Code Overlay (Subtle) */
+.binary-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--cyan);
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* Typography Utilities */
+@utility font-heading {
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@utility font-tech {
+  font-family: var(--font-technical), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Glassmorphism Components */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-soft);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-purple);
+  box-shadow: 0 8px 40px 0 rgba(124, 58, 237, 0.2);
+}
+
+/* Buttons & UI Elements */
+.btn-neon {
+  @apply px-8 py-4 rounded-2xl font-heading font-bold text-sm tracking-widest transition-all duration-300;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+.btn-neon:hover {
+  background: var(--cyan);
+  color: var(--bg-midnight);
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  @apply px-8 py-4 rounded-2xl font-heading font-bold text-sm tracking-widest transition-all duration-300;
+  background: var(--gold);
+  color: var(--bg-midnight);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+  transform: translateY(-2px);
+}
+
+.tag-pill {
+  @apply px-4 py-1.5 rounded-full border border-white/20 text-[10px] font-heading font-semibold uppercase tracking-[0.2em] bg-white/5 backdrop-blur-sm transition-colors;
+}
+
+.tag-pill:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shine {
+  background-size: 200% auto;
+  animation: shine 4s linear infinite;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px currentColor;
 }

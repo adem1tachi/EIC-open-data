@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🏆 Open Data Hackathon Platform
 
-## Getting Started
+A modern, mobile-first hackathon management platform built with **Next.js 16** and **Supabase**. Designed with a sleek "Cyber-Corporate" aesthetic for managing participants, teams, feedback, and real-time mission countdowns.
 
-First, run the development server:
+## ✨ Features
+
+- **Admin Dashboard** — Manage participants, teams, drive links, and platform settings from a single hub.
+- **Participant Management** — Add participants manually with profile image uploads (stored in Supabase Storage).
+- **Team Pages** — Dedicated pages for each team with responsive member cards and profile images.
+- **Feedback System** — Detailed post-event feedback questionnaire with admin review panel.
+- **Mission Countdown** — Database-powered countdown timer configurable from the admin dashboard.
+- **Secure Admin Access** — Server-side password authentication (no client-side secrets).
+
+## 🛠 Tech Stack
+
+| Layer      | Technology              |
+|------------|-------------------------|
+| Framework  | Next.js 16 (App Router) |
+| Database   | Supabase (PostgreSQL)   |
+| Storage    | Supabase Storage        |
+| Styling    | Tailwind CSS            |
+| Fonts      | Inter, JetBrains Mono, Tajawal |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- A [Supabase](https://supabase.com) project
+
+### 1. Clone & Install
+
+```bash
+git clone <your-repo-url>
+cd open-data-hackathon
+npm install
+```
+
+### 2. Configure Environment
+
+Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+### 3. Setup Database
+
+Run the contents of `supabase_schema.sql` in your Supabase **SQL Editor** to create all tables, enums, and initial data.
+
+### 4. Setup Storage
+
+1. Go to **Storage** in your Supabase dashboard.
+2. Create a **Public** bucket named `participants`.
+3. The RLS policies in the schema file will handle access control.
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── page.js                    # Homepage with countdown & sponsors
+│   ├── layout.js                  # Root layout with fonts
+│   ├── globals.css                # Design system & theme
+│   ├── eic-admin-hub-2026/        # Admin Dashboard
+│   ├── team/[id]/                 # Dynamic team pages
+│   ├── feedback/                  # Feedback form
+│   └── actions/                   # Server Actions (auth)
+├── components/
+│   └── Footer.js
+├── lib/
+│   ├── supabase.js                # Supabase client
+│   └── email.js                   # Email template utilities
+```
 
-## Learn More
+## 🔐 Admin Access
 
-To learn more about Next.js, take a look at the following resources:
+Navigate to `/eic-admin-hub-2026` to access the admin dashboard. The password is stored securely in the `admin_auth` database table.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📄 License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project was built for the **Open Data Hackathon** organized by the EIC Club.
