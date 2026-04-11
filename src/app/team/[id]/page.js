@@ -68,6 +68,20 @@ export default function TeamPage({ params }) {
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            {/* Permanent Photo Notice */}
+            <div className="mb-8 p-5 md:p-6 glass-card border-cyan/20 rounded-2xl flex items-start gap-4 relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan/5 to-magenta/5 pointer-events-none"></div>
+                <div className="text-3xl md:text-4xl flex-shrink-0 relative z-10">📸</div>
+                <div className="relative z-10">
+                    <p className="text-sm md:text-base font-bold text-cyan font-heading tracking-wide mb-1">
+                        TEAM PHOTOS COMING SOON
+                    </p>
+                    <p className="text-xs md:text-sm text-foreground-muted font-tech leading-relaxed">
+                        You will find your team photos on this page after the event ends. Please come back and check! 😁
+                    </p>
+                </div>
+            </div>
+
             {error && (
                 <div className="mb-12 p-6 bg-red-500/10 border border-red-500/20 text-red-500 rounded-3xl text-center font-bold animate-shake">
                     {error}
