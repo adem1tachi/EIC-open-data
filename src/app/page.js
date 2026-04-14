@@ -171,7 +171,7 @@ export default function Home() {
       <section className="relative py-40">
         <div className="absolute inset-0 bg-purple-600/5 blur-[150px]"></div>
         <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
-          <h2 className="text-[10px] font-black font-heading text-gold tracking-[1em] mb-20 uppercase opacity-60">The Official Sponsor of This Event</h2>
+          <h2 className="text-[10px] font-black font-heading text-gold tracking-[1em] mb-20 uppercase opacity-60">The Official Partner of This Event</h2>
 
           <Link href="https://lalgeriennevie.dz/" target="_blank" className="block group max-w-4xl mx-auto">
             <div className="relative p-1 glass-card !rounded-[2rem] md:!rounded-[3rem] border-white/10 hover:border-gold/40 transition-all duration-500 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)] group-hover:scale-[1.02] transform">
@@ -194,7 +194,7 @@ export default function Home() {
                 {/* Right Side: Typography */}
                 <div className="text-center md:text-left">
                   <div className="text-2xl md:text-3xl lg:text-4xl font-black font-heading bg-gradient-to-r from-[#8b8000] via-[#fff5d6] to-[#8b8000] bg-clip-text text-transparent tracking-[0.2em] mb-2 uppercase drop-shadow-[0_2px_10px_rgba(255,215,0,0.3)] animate-shine">
-                    GOLD SPONSOR
+                    OUR PARTNER
                   </div>
                   <div className="text-2xl md:text-3xl lg:text-4xl font-black font-heading text-white tracking-tighter leading-tight mb-4">
                     L&apos;ALGÉRIENNE <span className="text-gold italic glow-text block md:inline">VIE</span>
