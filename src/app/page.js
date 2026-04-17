@@ -18,10 +18,10 @@ export default function Home() {
     { day: "01", event: "Workshop 3", time: "03:00 PM - 05:00 PM", status: "Scheduled" },
 
     // Friday Day 2
-    { day: "02", event: "Workshop 4 & 5", time: "02:00 PM - 04:00 PM", status: "Scheduled" },
+    { day: "02", event: "Workshop 4", time: "02:00 PM - 04:00 PM", status: "Scheduled" },
     { day: "02", event: "Coffee Break", time: "04:00 PM - 04:30 PM", status: "Scheduled" },
-    { day: "02", event: "Continuation of Workshop 4", time: "04:30 PM - 06:30 PM", status: "Scheduled" },
-    { day: "02", event: "Continued Workshop 5", time: "06:30 PM - 08:30 PM", status: "Scheduled" },
+    { day: "02", event: "Workshop 5", time: "04:30 PM - 06:30 PM", status: "Scheduled" },
+    { day: "02", event: "Continuation of Workshop 5", time: "06:30 PM - 08:30 PM", status: "Scheduled" },
     { day: "02", event: "Dinner", time: "08:30 PM - 09:30 PM", status: "Scheduled" },
     { day: "02", event: "Ice Breaking", time: "09:30 PM - 10:30 PM", status: "Scheduled" },
     { day: "02", event: "Launch of the Problem Statement", time: "10:30 PM", status: "Scheduled" },
